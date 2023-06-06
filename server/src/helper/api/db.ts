@@ -48,7 +48,7 @@ async function getRecord({argument, table_name, column_name}: GetRecordProps): P
   return record.rows;
 };
 
-async function getAllRecords({table_name}: GetRecordProps): Promise<object | []> {
+async function getAllRecords(table_name: string): Promise<object | []> {
   const record = await pool.query(
     `SELECT * FROM ${table_name}`,
   );
