@@ -48,6 +48,12 @@ async function getRecord({argument, table_name, column_name}: GetRecordProps): P
   return record.rows;
 };
 
+async function getAllRecords({table_name}: GetRecordProps): Promise<object | []> {
+  const record = await pool.query(
+    `SELECT * FROM ${table_name}`,
+  );
+  return record.rows;
+};
 
 async function deleteRecord({ argument, table_name, column_name }: deleteRecordProps) : Promise<object> {
 
@@ -80,4 +86,5 @@ export {
   generateUniqueID,
   getRecord,
   deleteRecord,
+  getAllRecords,
 }
