@@ -41,7 +41,7 @@ axios.interceptors.response.use(
     }
 );
 
-const AUTH_SESSION_KEY = process.env.REACT_APP_JWT_SECRET;
+const AUTH_SESSION_KEY: string = process.env.REACT_APP_JWT_SECRET as string;
 
 /**
  * Sets the default authorization

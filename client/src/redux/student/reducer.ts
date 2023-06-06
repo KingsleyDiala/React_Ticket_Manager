@@ -29,65 +29,69 @@ type StateType = {
 };
 
 
-const Students = (state: StateType, action: StudentsActionType): any => {
+const Students = (state: StateType = INIT_STATE, action: StudentsActionType): any => {
   switch (action.type) {
-    case StudentActionTypes.API_RESPONSE_SUCCESS:
+    case StudentActionTypes.API_RESPONSE_SUCCESS: {
       switch (action.payload.actionType) {
         case StudentActionTypes.GET_STUDENTS: {
           return {
             ...state,
             Students: action.payload.data,
             loading: false,
-          }
+          };
         }
-        
-        case  StudentActionTypes.UPDATE_STUDENT: {
-            return {
-              ...state,
-              students: action.payload.data,
-              loading: false,
-            }
+
+        case StudentActionTypes.UPDATE_STUDENT: {
+          return {
+            ...state,
+            students: action.payload.data,
+            loading: false,
+          };
         }
-          
+
         case StudentActionTypes.REGISTER_STUDENT: {
           return {
             ...state,
             students: action.payload.data,
-            loading: false
-          }
-        };
-        
-        default: return { ...state };
+            loading: false,
+          };
+        }
+
+        default:
+          return { ...state };
+      }
       }
 
-    case StudentActionTypes.API_RESPONSE_ERROR:
+    case StudentActionTypes.API_RESPONSE_ERROR: {
       switch (action.payload.actionType) {
         case StudentActionTypes.GET_STUDENTS: {
           return {
             ...state,
             students: action.payload.error,
             loading: false,
-          }
+          };
         }
-        
+
         case StudentActionTypes.UPDATE_STUDENT: {
           return {
             ...state,
             students: action.payload.error,
             loading: false,
-          }
+          };
         }
-          
+
         case StudentActionTypes.REGISTER_STUDENT: {
           return {
             ...state,
             students: action.payload.error,
             loading: false,
-          }
+          };
         }
-        
-        default: return { ...state };
+
+        default:
+          return { ...state };
       }
+    }
 
     case StudentActionTypes.GET_STUDENTS: {
       return { ...state, loading: true };

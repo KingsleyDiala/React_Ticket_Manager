@@ -87,8 +87,7 @@ const Students = () => {
   //     {title: 'Another Action', link: '#'},
   //     {title: 'Action 3', link: '#'},
   //   ];
-
-
+  
   return (
     <>
       <Row>
@@ -112,7 +111,7 @@ const Students = () => {
                   {/* Split Button */}
                 </div>
               </div>
-
+              
               {/* Divider */}
               <div className="divider"></div>
 

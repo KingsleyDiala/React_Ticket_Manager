@@ -107,6 +107,5 @@
     "@types/react-text-mask": "^5.4.11",
     "@types/redux-saga": "^0.10.5",
     "prettier": "2.5.1"
-  },
-  "proxy": "http://localhost:4000"
+  }
 }
