@@ -1,8 +1,7 @@
 import { RequestHandler } from "express";
 import asyncHandler from "express-async-handler";
 import pool from "../config/db.js";
-import { checkRecordExists, generateUniqueID, getRecord, deleteRecord } from "../helper/api/db.js";
-import generateToken from "../utils/generateToken.js";
+import { checkRecordExists, generateUniqueID, getRecord, deleteRecord, getAllRecords } from "../helper/api/db.js";
 
 
 
@@ -10,12 +9,20 @@ import generateToken from "../utils/generateToken.js";
 // route        POST api/students/profile
 // @access      Private
 const getStudents: RequestHandler = asyncHandler(async (req, res) => {
+  const record = await getAllRecords('students');
+  res.status(200).json(record);
+});
+
+// @desc        Get student
+// route        POST api/students/profile
+// @access      Private
+const getStudent: RequestHandler = asyncHandler(async (req, res) => {
   const { id } = req.body;
   const record = await getRecord({argument: id, table_name: 'students', column_name: 'id'})
   res.status(200).json(record);
 });
 
-// @desc        Register students/set token
+// @desc        Register students
 // route        POST api/students
 // @access      Public
 const registerStudent: RequestHandler = asyncHandler(async (req, res) => {
@@ -107,4 +114,4 @@ const deleteStudent: RequestHandler = asyncHandler(async (req, res) => {
   res.status(200).json(action);
 });
 
-export { registerStudent, updateStudent, deleteStudent, getStudents };
+export { registerStudent, updateStudent, deleteStudent, getStudents, getStudent };
