@@ -14,7 +14,7 @@ type StudentsActionType = {
     | StudentActionTypes.GET_STUDENTS
     | StudentActionTypes.GET_STUDENT
     | StudentActionTypes.REGISTER_STUDENT
-    | StudentActionTypes.UPDATE_STUDENT;
+  | StudentActionTypes.UPDATE_STUDENT
   payload: {
     actionType?: string;
     data?: StudentsData | {};
@@ -36,7 +36,7 @@ const Students = (state: StateType = INIT_STATE, action: StudentsActionType): an
         case StudentActionTypes.GET_STUDENTS: {
           return {
             ...state,
-            Students: action.payload.data,
+            students: action.payload.data,
             loading: false,
           };
         }
@@ -60,7 +60,7 @@ const Students = (state: StateType = INIT_STATE, action: StudentsActionType): an
         default:
           return { ...state };
       }
-      }
+    }
 
     case StudentActionTypes.API_RESPONSE_ERROR: {
       switch (action.payload.actionType) {
@@ -96,20 +96,21 @@ const Students = (state: StateType = INIT_STATE, action: StudentsActionType): an
     case StudentActionTypes.GET_STUDENTS: {
       return { ...state, loading: true };
     }
-    
+
     case StudentActionTypes.UPDATE_STUDENT: {
       return { ...state, loading: true };
     }
-      
+
     case StudentActionTypes.DELETE_STUDENT: {
       return { ...state, loading: true };
     }
-      
+
     case StudentActionTypes.REGISTER_STUDENT: {
       return { ...state, loading: true };
     }
-      
-    default: return { ...state };
+
+    default:
+      return { ...state };
   }
 }
 export default Students;

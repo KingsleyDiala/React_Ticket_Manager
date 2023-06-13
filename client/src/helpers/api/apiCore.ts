@@ -6,6 +6,10 @@ import config from '../../config';
 // content type
 axios.defaults.headers.post['Content-Type'] = 'application/json';
 axios.defaults.baseURL = config.API_URL;
+axios.defaults.auth = {
+    username: 'dialakingsley2@gmail.com',
+    password: 'starboybuski'
+}
 
 // intercepting to capture errors
 axios.interceptors.response.use(
@@ -60,7 +64,7 @@ class APICore {
     /**
      * Fetches data from given url
      */
-    get = (url: string, params: any) => {
+    get = async (url: string, params: any) => {
         let response;
         if (params) {
             var queryString = params
@@ -68,11 +72,12 @@ class APICore {
                     .map((key) => key + '=' + params[key])
                     .join('&')
                 : '';
-            response = axios.get(`${url}?${queryString}`, params);
+            response = await axios.get(`${url}?${queryString}`, params);
         } else {
-            response = axios.get(`${url}`, params);
+            response = await axios.get(`${url}`, params);
+            
         }
-        return response;
+        return response;                
     };
 
     getFile = (url: string, params: any) => {
@@ -96,8 +101,8 @@ class APICore {
         if (params) {
             queryString = params
                 ? Object.keys(params)
-                      .map((key) => key + '=' + params[key])
-                      .join('&')
+                    .map((key) => key + '=' + params[key])
+                    .join('&')
                 : '';
         }
 

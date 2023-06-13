@@ -9,6 +9,13 @@ declare global {
     }
 }
 
+export interface DefaultRootStateType {
+    Auth: any,
+    Layout: any,
+    PageTitle: any,
+    Students: any,
+}
+
 const sagaMiddleware = createSagaMiddleware();
 const middlewares = [sagaMiddleware];
 let store: any;

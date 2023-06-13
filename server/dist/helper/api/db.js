@@ -25,6 +25,11 @@ async function getRecord({ argument, table_name, column_name }) {
     return record.rows;
 }
 ;
+async function getAllRecords(table_name) {
+    const record = await pool.query(`SELECT * FROM ${table_name}`);
+    return record.rows;
+}
+;
 async function deleteRecord({ argument, table_name, column_name }) {
     const record = await checkRecordExists({
         argument: argument,
@@ -45,5 +50,5 @@ async function deleteRecord({ argument, table_name, column_name }) {
         ;
     }
 }
-export { checkRecordExists, generateUniqueID, getRecord, deleteRecord, };
+export { checkRecordExists, generateUniqueID, getRecord, deleteRecord, getAllRecords, };
 //# sourceMappingURL=db.js.map

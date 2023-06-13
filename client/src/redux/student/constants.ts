@@ -1,6 +1,6 @@
 export enum StudentActionTypes {
   API_RESPONSE_SUCCESS = '@@students/api_response_success',
-  API_RESPONSE_ERROR = '@@students/api_response_success',
+  API_RESPONSE_ERROR = '@@students/api_response_error',
 
   GET_STUDENTS = '@@students/api/get_students',
   GET_STUDENT = '@@student/api/get_student',

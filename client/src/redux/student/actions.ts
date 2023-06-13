@@ -9,7 +9,7 @@ export type StudentActionType = {
   | StudentActionTypes.GET_STUDENT
   | StudentActionTypes.REGISTER_STUDENT
   | StudentActionTypes.UPDATE_STUDENT;
-  payload: {} | string;
+  payload?: {} | string;
 };
 
 export type StudentsData = {
@@ -46,7 +46,7 @@ export const studentsApiResponseSuccess = (actionType: string, data: StudentsDat
 });
 
 // common error
-export const studentApiResponseError = (actionType: string, error: string): StudentActionType => ({
+export const studentApiResponseError = (actionType: string, error: any): StudentActionType => ({
   type: StudentActionTypes.API_RESPONSE_ERROR,
   payload: { actionType, error },
 });
@@ -57,8 +57,7 @@ export const registerStudent = (data: RegisterStudentTypes): StudentActionType =
 });
 
 export const getStudents = (): StudentActionType => ({
-  type: StudentActionTypes.GET_STUDENTS,
-  payload: {},
+  type: StudentActionTypes.GET_STUDENTS
 });
 
 export const getStudent = (id: number): StudentActionType => ({
