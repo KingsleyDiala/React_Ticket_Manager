@@ -178,7 +178,7 @@ class APICore {
 
     isUserAuthenticated = () => {
         const user = this.getLoggedInUser();
-
+        
         if (!user) {
             return false;
         }

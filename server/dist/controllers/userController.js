@@ -19,12 +19,14 @@ const authUser = asyncHandler(async (req, res) => {
     }
     const comparePassword = await bcrypt.compare(password, userFound());
     if (user.rowCount > 0 && comparePassword) {
-        generateToken(res, user.rows[0].id);
+        const token = generateToken(res, user.rows[0].id);
         res.status(201).json({
             id: user.rows[0].id,
             first_name: user.rows[0].first_name,
             last_name: user.rows[0].last_name,
             email: user.rows[0].email,
+            role: user.rows[0].role,
+            token,
         });
     }
     else {

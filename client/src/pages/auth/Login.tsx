@@ -112,13 +112,13 @@ const Login = () => {
         <VerticalForm<UserData>
           onSubmit={onSubmit}
           resolver={schemaResolver}
-          defaultValues={{ email: "adminto@coderthemes.com", password: "test" }}
+          defaultValues={{ email: "dialakingsley2@gmail.com", password: "starboybuski" }}
         >
           <FormInput
             type="email"
             name="email"
             label={t("Email address")}
-            placeholder={t("hello@coderthemes.com")}
+            placeholder={t("dialakingsley2@gmail.com")}
             containerClass={"mb-3"}
           />
           <FormInput

@@ -60,7 +60,7 @@ const Students = () => {
   const dispatch = useDispatch();
   const { appSelector } = useRedux();
 
-  const students = useSelector((state: RootState) => state.Students.students);
+  const students: [] = useSelector((state: RootState) => state.Students.students) || [];
 
   const { Students } = appSelector((state) => ({
     Students : state.Students.students

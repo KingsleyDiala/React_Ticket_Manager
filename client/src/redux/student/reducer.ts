@@ -2,7 +2,7 @@ import { StudentActionTypes } from "./constants";
 import { StudentsData } from "./actions";
 
 const INIT_STATE = {
-  students: {},
+  students: [],
   loading: false,
 };
 
@@ -23,7 +23,7 @@ type StudentsActionType = {
 };
 
 type StateType = {
-  students?: StudentsData | {} | [];
+  students?: StudentsData | [] | {};
   loading?: boolean;
   value?: boolean;
 };

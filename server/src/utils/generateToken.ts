@@ -11,6 +11,8 @@ const generateToken = (res: any, userId: string) => {
     sameSite: 'strict',
     maxAge: 1 * 24 * 60 * 60 * 1000
   })
+
+  return token;
 }
 
 export default generateToken;
