@@ -41,11 +41,13 @@ function* login({
   try {
     const response = yield call(loginApi, { email, password });
     const user = response.data;
+
+    let {token, ...newUser } = user
     
     // NOTE - You can change this according to response format from your api
     api.setLoggedInUser(user);
     setAuthorization(user["token"]);
-    yield put(authApiResponseSuccess(AuthActionTypes.LOGIN_USER, user));
+    yield put(authApiResponseSuccess(AuthActionTypes.LOGIN_USER, newUser));
   } catch (error: any) {
     yield put(authApiResponseError(AuthActionTypes.LOGIN_USER, error));
     api.setLoggedInUser(null);
