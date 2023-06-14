@@ -1,20 +1,19 @@
 import { Breadcrumb, Card, Col, Row } from "react-bootstrap";
-import { getStudents } from "../../redux/student/actions";
+import { getStudents } from "../../../../redux/student/actions";
 
 // hooks
-import { usePageTitle } from "../../hooks";
+import { usePageTitle } from "../../../../hooks";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import {useRedux} from "../../hooks";
+import { useRedux } from "../../../../hooks";
 
 // Components
-import Table from "../../components/Table";
-import Loader from "../../components/Loader";
-import Spinner from "../../components/Spinner";
+import Table from "../../../../components/Table";
+import Loader from "../../../../components/Loader";
+import Spinner from "../../../../components/Spinner";
 
 // State Type
-import { RootState } from "../../redux/store";
-
+import { RootState } from "../../../../redux/store";
 
 // Defining columns
 const columns = [
@@ -29,8 +28,8 @@ const columns = [
     sort: true,
   },
   {
-    Header: 'Last Name',
-    accessor: 'last_name',
+    Header: "Last Name",
+    accessor: "last_name",
     sort: true,
   },
   {
@@ -50,7 +49,6 @@ const columns = [
   },
 ];
 
-
 // type actionProps = {
 //   title: string,
 //   link: string,
@@ -60,12 +58,12 @@ const Students = () => {
   const dispatch = useDispatch();
   const { appSelector } = useRedux();
 
-  const students: [] = useSelector((state: RootState) => state.Students.students) || [];
+  const students: [] =
+    useSelector((state: RootState) => state.Students.students) || [];
 
   const { Students } = appSelector((state) => ({
-    Students : state.Students.students
-  }))
-  
+    Students: state.Students.students,
+  }));
 
   const isLoading: boolean = useSelector(
     (state: RootState) => state.Students.loading
@@ -111,7 +109,7 @@ const Students = () => {
       value: 25,
     },
     {
-      text: '50',
+      text: "50",
       value: 50,
     },
     {
