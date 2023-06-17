@@ -30,12 +30,10 @@ function* getStudents(): SagaIterator {
 };
 
 
-
 // Watcher functions
 export function* watchGetStudents() {
   yield takeEvery(StudentActionTypes.GET_STUDENTS, getStudents);
 };
-
 
 
 // Combine all watcher functions into one saga array
