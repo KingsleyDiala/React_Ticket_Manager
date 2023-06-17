@@ -37,6 +37,8 @@ const TaskDetail = React.lazy(() => import("../pages/apps/Tasks/Detail"));
 const Projects = React.lazy(() => import("../pages/apps/Projects"));
 const List = React.lazy(() => import("../pages/apps/Contacts/List"));
 const Profile = React.lazy(() => import("../pages/apps/Contacts/Profile"));
+const Students = React.lazy(() => import("../pages/apps/Ticket/students"));
+const Tickets = React.lazy(() => import('../pages/apps/Ticket/tickets'));
 
 // extra pages
 const Starter = React.lazy(() => import("../pages/other/Starter"));
@@ -49,7 +51,6 @@ const Error404 = React.lazy(() => import("../pages/other/Error404"));
 const Error500 = React.lazy(() => import("../pages/other/Error500"));
 const Maintenance = React.lazy(() => import("../pages/other/Maintenance"));
 const ComingSoon = React.lazy(() => import("../pages/other/ComingSoon"));
-const Students = React.lazy(() => import("../pages/apps/Ticket/students"));
 
 // base ui
 const Buttons = React.lazy(() => import("../pages/uikit/Buttons"));
@@ -247,6 +248,10 @@ const AllRoutes = () => {
             {
               path: "ticket/students",
               element: <LoadComponent component={Students} />,
+            },
+            {
+              path: "ticket/tickets",
+              element: <LoadComponent component={Tickets} />,
             },
           ],
         },

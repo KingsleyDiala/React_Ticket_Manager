@@ -1,9 +1,6 @@
 import { all, fork, put, call, takeEvery } from 'redux-saga/effects';
 import { SagaIterator } from 'redux-saga';
 
-// apiCore
-// import { APICore } from '../../helpers/api/apiCore';
-
 // helpers
 import { getAllRecords } from "../../helpers/api/students";
 

@@ -1,5 +1,7 @@
 import { StudentActionTypes } from "./constants";
 import { StudentsData } from "./actions";
+import { useDispatch } from "react-redux";
+import { loading, notLoading } from "../loading/actions";
 
 const INIT_STATE = {
   students: [],
@@ -30,10 +32,13 @@ type StateType = {
 
 
 const Students = (state: StateType = INIT_STATE, action: StudentsActionType): any => {
+  const dispatch = useDispatch();
+
   switch (action.type) {
     case StudentActionTypes.API_RESPONSE_SUCCESS: {
       switch (action.payload.actionType) {
         case StudentActionTypes.GET_STUDENTS: {
+          dispatch(notLoading());
           return {
             ...state,
             students: action.payload.data,
@@ -42,6 +47,7 @@ const Students = (state: StateType = INIT_STATE, action: StudentsActionType): an
         }
 
         case StudentActionTypes.UPDATE_STUDENT: {
+          dispatch(notLoading());
           return {
             ...state,
             students: action.payload.data,
@@ -50,6 +56,7 @@ const Students = (state: StateType = INIT_STATE, action: StudentsActionType): an
         }
 
         case StudentActionTypes.REGISTER_STUDENT: {
+          dispatch(notLoading());
           return {
             ...state,
             students: action.payload.data,
@@ -65,6 +72,7 @@ const Students = (state: StateType = INIT_STATE, action: StudentsActionType): an
     case StudentActionTypes.API_RESPONSE_ERROR: {
       switch (action.payload.actionType) {
         case StudentActionTypes.GET_STUDENTS: {
+          dispatch(notLoading());
           return {
             ...state,
             students: action.payload.error,
@@ -73,6 +81,7 @@ const Students = (state: StateType = INIT_STATE, action: StudentsActionType): an
         }
 
         case StudentActionTypes.UPDATE_STUDENT: {
+          dispatch(notLoading());
           return {
             ...state,
             students: action.payload.error,
@@ -81,6 +90,7 @@ const Students = (state: StateType = INIT_STATE, action: StudentsActionType): an
         }
 
         case StudentActionTypes.REGISTER_STUDENT: {
+          dispatch(notLoading());
           return {
             ...state,
             students: action.payload.error,
@@ -94,18 +104,22 @@ const Students = (state: StateType = INIT_STATE, action: StudentsActionType): an
     }
 
     case StudentActionTypes.GET_STUDENTS: {
+      dispatch(loading());
       return { ...state, loading: true };
     }
 
     case StudentActionTypes.UPDATE_STUDENT: {
+      dispatch(loading());
       return { ...state, loading: true };
     }
 
     case StudentActionTypes.DELETE_STUDENT: {
+      dispatch(loading());
       return { ...state, loading: true };
     }
 
     case StudentActionTypes.REGISTER_STUDENT: {
+      dispatch(loading());
       return { ...state, loading: true };
     }
 

@@ -14,13 +14,15 @@ export interface DefaultRootStateType {
     Layout: any,
     PageTitle: any,
     Students: any,
+    Tickets: any,
+    Loading: boolean,
 }
 
 const sagaMiddleware = createSagaMiddleware();
 const middlewares = [sagaMiddleware];
 let store: any;
 
-export function configureStore(initialState: {}) {
+export function configureStore(initialState = {}) {
     const composeEnhancers = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
 
     const localStore = createStore(reducers, initialState, composeEnhancers(applyMiddleware(...middlewares)));

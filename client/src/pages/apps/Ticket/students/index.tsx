@@ -61,10 +61,6 @@ const Students = () => {
   const students: [] =
     useSelector((state: RootState) => state.Students.students) || [];
 
-  const { Students } = appSelector((state) => ({
-    Students: state.Students.students,
-  }));
-
   const isLoading: boolean = useSelector(
     (state: RootState) => state.Students.loading
   );

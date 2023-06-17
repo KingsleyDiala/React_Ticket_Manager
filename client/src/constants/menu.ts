@@ -35,19 +35,19 @@ const MENU_ITEMS: MenuItemTypes[] = [
                 key: 'ticket-students',
                 label: 'Students',
                 url: 'apps/ticket/students',
-                parentKey: 'app-ticket',
+                parentKey: 'apps-ticket',
             },
             {
                 key: 'ticket-tickets',
                 label: 'Tickets',
                 url: 'apps/ticket/tickets',
-                parentKey: 'app-ticket',
+                parentKey: 'apps-ticket',
             },
             {
                 key: 'ticket-invoices',
                 label: 'Invoices',
                 url: 'apps/ticket/invoices',
-                parentKey: 'app-ticket',
+                parentKey: 'apps-ticket',
             },
         ]
     },
