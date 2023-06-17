@@ -4,15 +4,16 @@ import {
   updateTicket,
   deleteTicket,
   getTickets,
+  getTicket,
 } from "../controllers/ticketController.js";
 import { protect } from "../middleware/authMiddleware.js";
 
 const ticketRoutes = express.Router();
 
-ticketRoutes.post("/", protect, registerTicket);
+ticketRoutes.route('/').get(protect, getTickets).post(protect, registerTicket);
 ticketRoutes
   .route("/ticket")
-  .get(protect, getTickets)
+  .get(protect, getTicket)
   .put(protect, updateTicket)
   .delete(protect, deleteTicket);
 

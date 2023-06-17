@@ -50,9 +50,8 @@ export const ticketsApiResponseError = (actionType: string, data: TicketDataType
 });
 
 // get all ticket records
-export const getTickets = (actionType: TicketActionType, data: TicketDataType): TicketActionType => ({
+export const getTickets = (): TicketActionType => ({
   type: TicketActionTypes.GET_TICKETS,
-  payload: { actionType, data },
 });
 
 export const updateTicket = (id: number): TicketActionType => ({

@@ -1,10 +1,17 @@
 import asyncHandler from "express-async-handler";
 import pool from "../config/db.js";
-import { checkRecordExists, generateUniqueID, getRecord, deleteRecord, } from "../helper/api/db.js";
+import { checkRecordExists, generateUniqueID, getRecord, deleteRecord, getAllRecords, } from "../helper/api/db.js";
 // @desc        Get tickets
-// route        POST api/tickets/profile
+// route        POST api/tickets
 // @access      Private
 const getTickets = asyncHandler(async (req, res) => {
+    const records = await getAllRecords('tickets');
+    res.status(200).json(records);
+});
+// @desc        Get ticket
+// route        POST api/tickets/profile
+// @access      Private
+const getTicket = asyncHandler(async (req, res) => {
     const { id } = req.body;
     const record = await getRecord({
         argument: id,
@@ -71,5 +78,5 @@ const deleteTicket = asyncHandler(async (req, res) => {
     });
     res.status(200).json(action);
 });
-export { registerTicket, updateTicket, deleteTicket, getTickets };
+export { registerTicket, updateTicket, deleteTicket, getTickets, getTicket };
 //# sourceMappingURL=ticketController.js.map

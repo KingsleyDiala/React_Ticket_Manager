@@ -8,10 +8,10 @@ import Tickets from './ticket/reducer';
 import Loading from './loading/reducer';
 
 export default combineReducers({
+    Loading,
     Auth,
     Layout,
     PageTitle,
     Students,
     Tickets,
-    Loading,
 });

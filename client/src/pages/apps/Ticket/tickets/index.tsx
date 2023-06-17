@@ -3,8 +3,7 @@ import { getStudents } from "../../../../redux/student/actions";
 
 // hooks
 import { usePageTitle } from "../../../../hooks";
-import { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 
 // Components
 import Table from "../../../../components/Table";
@@ -54,7 +53,6 @@ const columns = [
 // }[];
 
 const Tickets = () => {
-  const dispatch = useDispatch();
 
   const students: [] =
     useSelector((state: RootState) => state.Students.students) || [];
@@ -63,9 +61,6 @@ const Tickets = () => {
     (state: RootState) => state.Students.loading
   );
 
-  useEffect(() => {
-    dispatch(getStudents());
-  }, [dispatch]);
 
   usePageTitle({
     title: "Students",

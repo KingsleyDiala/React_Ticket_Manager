@@ -6,6 +6,7 @@ import { getAllRecords } from "../../helpers/api/students";
 
 // actions
 import { studentsApiResponseSuccess, studentApiResponseError } from './actions';
+import { notLoading, loading } from '../actions';
 
 // const
 import { StudentActionTypes } from './constants';
@@ -18,15 +19,22 @@ import { StudentActionTypes } from './constants';
 
 // Get the data
 function* getStudents(): SagaIterator {
+  // Set loading true
+  yield put(loading());
   try {
     const response = yield call(getAllRecords);
-    
-    yield put(studentsApiResponseSuccess(StudentActionTypes.GET_STUDENTS, response.data));
+
+    yield put(
+      studentsApiResponseSuccess(StudentActionTypes.GET_STUDENTS, response.data)
+    );
   } catch (error: any) {
     yield put(
-      studentApiResponseError(StudentActionTypes.GET_STUDENTS, error.message));
+      studentApiResponseError(StudentActionTypes.GET_STUDENTS, error.message)
+    );
     console.log(error);
   }
+  // Set loading false
+  yield put(notLoading());
 };
 
 

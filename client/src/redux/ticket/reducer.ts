@@ -1,7 +1,6 @@
 import { TicketActionTypes } from "./constant";
 import { TicketDataType } from "./actions";
-import { notLoading, loading } from "../loading/actions";
-import { useDispatch } from "react-redux";
+
 
 const INIT_STATE = {
   tickets: [],
@@ -31,13 +30,12 @@ const Tickets = (
   state: stateType = INIT_STATE,
   action: TicketActionType
 ): any => {
-  const dispatch = useDispatch();
 
   switch (action.type) {
     case TicketActionTypes.API_RESPONSE_SUCCESS:
       switch (action.payload?.actionType) {
         case TicketActionTypes.GET_TICKETS: {
-          dispatch(notLoading());
+
           return {
             ...state,
             tickets: action.payload.data,
@@ -46,7 +44,7 @@ const Tickets = (
 
         case TicketActionTypes.UPDATE_TICKET: {
           const ticket: TicketDataType | any = action.payload.data;
-          dispatch(notLoading());
+
 
           return {
             ...state,
@@ -59,7 +57,7 @@ const Tickets = (
           const ticket = state.tickets.find(
             (ticket: TicketDataType) => ticket.id === ticketId
           );
-          dispatch(notLoading());
+
 
           return {
             ...state,
@@ -68,7 +66,7 @@ const Tickets = (
         }
 
         case TicketActionTypes.REGISTER_TICKET: {
-          dispatch(notLoading());
+
           return {
             ...state,
             state: { ...state.tickets, ...action.payload.data },
@@ -82,7 +80,7 @@ const Tickets = (
     case TicketActionTypes.API_RESPONSE_ERROR: {
       switch (action.payload?.actionType) {
         case TicketActionTypes.GET_TICKETS: {
-          dispatch(notLoading());
+
 
           return {
             ...state,
@@ -91,7 +89,7 @@ const Tickets = (
         }
 
         case TicketActionTypes.UPDATE_TICKET: {
-          dispatch(notLoading());
+
 
           return {
             ...state,
@@ -100,7 +98,7 @@ const Tickets = (
         }
 
         case TicketActionTypes.REGISTER_TICKET: {
-          dispatch(notLoading());
+
 
           return {
             ...state,
@@ -109,7 +107,7 @@ const Tickets = (
         }
 
         case TicketActionTypes.DELETE_TICKET: {
-          dispatch(notLoading());
+
 
           return {
             ...state,
@@ -123,22 +121,22 @@ const Tickets = (
     }
 
     case TicketActionTypes.GET_TICKETS: {
-      dispatch(loading);
+
       return { ...state };
     }
 
     case TicketActionTypes.REGISTER_TICKET: {
-      dispatch(loading);
+
       return { ...state };
     }
 
     case TicketActionTypes.UPDATE_TICKET: {
-      dispatch(loading);
+
       return { ...state };
     }
 
     case TicketActionTypes.DELETE_TICKET: {
-      dispatch(loading);
+
       return { ...state };
     }
 
