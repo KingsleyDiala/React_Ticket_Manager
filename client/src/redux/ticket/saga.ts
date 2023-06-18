@@ -14,15 +14,11 @@ import { TicketActionTypes } from "./constant";
 function* getTickets(): SagaIterator {
 
   try {
-    // Set loading true
-    yield put(loading());
     
     const response = yield call(getAllRecords);
     // put response in state
     yield put(ticketsApiResponseSuccess(TicketActionTypes.GET_TICKETS, response.data))
 
-    // Set loading to false
-    yield put(notLoading())
 
   } catch (error: any) {
     yield put(ticketsApiResponseError(TicketActionTypes.GET_TICKETS, error.message));

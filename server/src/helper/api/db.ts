@@ -54,6 +54,12 @@ async function getAllRecords(table_name: string): Promise<object | []> {
   );
   return record.rows;
 };
+async function getJoinedRecords(table1: string, table2: string, key: string): Promise<object | []> {
+  const record = await pool.query(
+    `SELECT * FROM ${table1} JOIN ${table2} USING (${key})`,
+  );
+  return record.rows;
+};
 
 async function deleteRecord({ argument, table_name, column_name }: deleteRecordProps) : Promise<object> {
 
@@ -87,4 +93,5 @@ export {
   getRecord,
   deleteRecord,
   getAllRecords,
+  getJoinedRecords,
 }

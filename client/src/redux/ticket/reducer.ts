@@ -4,6 +4,7 @@ import { TicketDataType } from "./actions";
 
 const INIT_STATE = {
   tickets: [],
+  loading: false,
 };
 
 interface TicketActionType {
@@ -24,6 +25,7 @@ interface TicketActionType {
 
 interface stateType {
   tickets: any;
+  loading: boolean
 }
 
 const Tickets = (
@@ -39,16 +41,16 @@ const Tickets = (
           return {
             ...state,
             tickets: action.payload.data,
+            loading: false,
           };
         }
 
         case TicketActionTypes.UPDATE_TICKET: {
           const ticket: TicketDataType | any = action.payload.data;
 
-
           return {
             ...state,
-            tickets: { ...state.tickets, ...ticket },
+            tickets: { ...state.tickets, ...ticket, loading: false },
           };
         }
 
@@ -58,10 +60,9 @@ const Tickets = (
             (ticket: TicketDataType) => ticket.id === ticketId
           );
 
-
           return {
             ...state,
-            state: { ...ticket, ...state.tickets },
+            state: { ...ticket, ...state.tickets, loading: false },
           };
         }
 
@@ -69,7 +70,7 @@ const Tickets = (
 
           return {
             ...state,
-            state: { ...state.tickets, ...action.payload.data },
+            state: { ...state.tickets, ...action.payload.data, loading: false },
           };
         }
 
@@ -81,10 +82,10 @@ const Tickets = (
       switch (action.payload?.actionType) {
         case TicketActionTypes.GET_TICKETS: {
 
-
           return {
             ...state,
             tickets: action.payload.error,
+            loading: false,
           };
         }
 
@@ -94,6 +95,7 @@ const Tickets = (
           return {
             ...state,
             tickets: action.payload.error,
+            loading: false,
           };
         }
 
@@ -103,6 +105,7 @@ const Tickets = (
           return {
             ...state,
             tickets: action.payload.error,
+            loading: false,
           };
         }
 
@@ -112,6 +115,7 @@ const Tickets = (
           return {
             ...state,
             tickets: action.payload.error,
+            loading: false,
           };
         }
 
@@ -122,22 +126,22 @@ const Tickets = (
 
     case TicketActionTypes.GET_TICKETS: {
 
-      return { ...state };
+      return { ...state, loading: true };
     }
 
     case TicketActionTypes.REGISTER_TICKET: {
 
-      return { ...state };
+      return { ...state, loading: true,};
     }
 
     case TicketActionTypes.UPDATE_TICKET: {
 
-      return { ...state };
+      return { ...state, loading: true,};
     }
 
     case TicketActionTypes.DELETE_TICKET: {
 
-      return { ...state };
+      return { ...state, loading: true, };
     }
 
     default:

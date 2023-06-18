@@ -7,6 +7,7 @@ import {
   getRecord,
   deleteRecord,
   getAllRecords,
+  getJoinedRecords,
 } from "../helper/api/db.js";
 
 
@@ -14,7 +15,8 @@ import {
 // route        POST api/tickets
 // @access      Private
 const getTickets: RequestHandler = asyncHandler(async (req, res) => {
-  const records = await getAllRecords('tickets');
+  const records = await getJoinedRecords('tickets', 'students', 'student_id');
+  
   res.status(200).json(records);
 });
 

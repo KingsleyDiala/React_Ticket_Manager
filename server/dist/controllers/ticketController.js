@@ -1,11 +1,11 @@
 import asyncHandler from "express-async-handler";
 import pool from "../config/db.js";
-import { checkRecordExists, generateUniqueID, getRecord, deleteRecord, getAllRecords, } from "../helper/api/db.js";
+import { checkRecordExists, generateUniqueID, getRecord, deleteRecord, getJoinedRecords, } from "../helper/api/db.js";
 // @desc        Get tickets
 // route        POST api/tickets
 // @access      Private
 const getTickets = asyncHandler(async (req, res) => {
-    const records = await getAllRecords('tickets');
+    const records = await getJoinedRecords('tickets', 'students', 'student_id');
     res.status(200).json(records);
 });
 // @desc        Get ticket

@@ -1,23 +1,26 @@
 import { Breadcrumb, Card, Col, Row } from "react-bootstrap";
-import { getStudents } from "../../../../redux/student/actions";
+import { useEffect } from "react";
 
 // hooks
 import { usePageTitle } from "../../../../hooks";
-import { useSelector } from "react-redux";
+import { useRedux } from "../../../../hooks";
+import { getTickets } from "../../../../redux/actions";
 
 // Components
 import Table from "../../../../components/Table";
 import Loader from "../../../../components/Loader";
 import Spinner from "../../../../components/Spinner";
 
-// State Type
-import { RootState } from "../../../../redux/store";
-
 // Defining columns
 const columns = [
   {
     Header: "ID",
-    accessor: "id",
+    accessor: "ticket_id",
+    sort: true,
+  },
+  {
+    Header: "Date Created",
+    accessor: "created_at",
     sort: true,
   },
   {
@@ -31,19 +34,14 @@ const columns = [
     sort: true,
   },
   {
-    Header: "Phone Number",
-    accessor: "telephone",
-    sort: false,
-  },
-  {
-    Header: "Gender",
-    accessor: "gender",
+    Header: "Drive",
+    accessor: "drive_type",
     sort: true,
   },
   {
-    Header: "Email",
-    accessor: "email",
-    sort: false,
+    Header: "Price",
+    accessor: "price",
+    sort: true,
   },
 ];
 
@@ -53,14 +51,17 @@ const columns = [
 // }[];
 
 const Tickets = () => {
+  const { appSelector, dispatch } = useRedux();
 
-  const students: [] =
-    useSelector((state: RootState) => state.Students.students) || [];
+  const tickets: [] =
+    appSelector((state) => state.Tickets.tickets) || [];
 
-  const isLoading: boolean = useSelector(
-    (state: RootState) => state.Students.loading
-  );
+  const loading: boolean = appSelector((state) => state.Tickets.loading);
 
+  useEffect(() => {
+    dispatch(getTickets());
+  }, [dispatch]);
+  
 
   usePageTitle({
     title: "Students",
@@ -103,11 +104,11 @@ const Tickets = () => {
     },
     {
       text: "All",
-      value: students.length,
+      value: tickets.length,
     },
   ];
 
-  return isLoading ? (
+  return loading ? (
     <Loader />
   ) : (
     <>
@@ -136,12 +137,12 @@ const Tickets = () => {
 
               {/* TABLE */}
               {/* Render Table after Api Response */}
-              {!students.length ? (
+              {!tickets.length ? (
                 <Spinner size="md" />
               ) : (
                 <Table
                   columns={columns}
-                  data={students}
+                  data={tickets}
                   pageSize={25}
                   sizePerPageList={sizePerPageList}
                   isSortable={true}

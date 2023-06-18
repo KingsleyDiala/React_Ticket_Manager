@@ -15,11 +15,11 @@ const INIT_STATE: stateType = {
 const Loading = (state = INIT_STATE, action: LoadingActionType) => {
   switch (action.type) {
     case LoadingActionTypes.SET_LOADING_TRUE: {
-      return { ...state, Loading: true };
+      return { Loading: true };
     }
       
     case LoadingActionTypes.SET_LOADING_FALSE: {
-      return { ...state, Loading: false };
+      return { Loading: false };
     }
       
     default:

@@ -19,7 +19,7 @@ import { RootState } from "../../../../redux/store";
 const columns = [
   {
     Header: "ID",
-    accessor: "id",
+    accessor: "student_id",
     sort: true,
   },
   {

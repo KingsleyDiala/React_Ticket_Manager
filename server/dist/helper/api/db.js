@@ -30,6 +30,11 @@ async function getAllRecords(table_name) {
     return record.rows;
 }
 ;
+async function getJoinedRecords(table1, table2, key) {
+    const record = await pool.query(`SELECT * FROM ${table1} JOIN ${table2} USING (${key})`);
+    return record.rows;
+}
+;
 async function deleteRecord({ argument, table_name, column_name }) {
     const record = await checkRecordExists({
         argument: argument,
@@ -50,5 +55,5 @@ async function deleteRecord({ argument, table_name, column_name }) {
         ;
     }
 }
-export { checkRecordExists, generateUniqueID, getRecord, deleteRecord, getAllRecords, };
+export { checkRecordExists, generateUniqueID, getRecord, deleteRecord, getAllRecords, getJoinedRecords, };
 //# sourceMappingURL=db.js.map
