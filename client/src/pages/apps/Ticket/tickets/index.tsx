@@ -6,10 +6,14 @@ import { usePageTitle } from "../../../../hooks";
 import { useRedux } from "../../../../hooks";
 import { getTickets } from "../../../../redux/actions";
 
+
 // Components
 import Table from "../../../../components/Table";
 import Loader from "../../../../components/Loader";
 import Spinner from "../../../../components/Spinner";
+import { SplitButtonDropdown, ButtonWithLabels } from "../../../../components/Buttons";
+import { ModalWithAlerts } from "../../../../components/Modals";
+
 
 // Defining columns
 const columns = [
@@ -20,7 +24,7 @@ const columns = [
   },
   {
     Header: "Date Created",
-    accessor: "created_at",
+    accessor: "purchase_date",
     sort: true,
   },
   {
@@ -108,6 +112,16 @@ const Tickets = () => {
     },
   ];
 
+  const dropDownItems = [
+    {action: 'Save', url: '#'},
+    {action: 'Edit', url: '#'},
+    {action: 'Delete Selected', url: '#'},
+  ]
+
+  const handleArchive = () => {
+    return null;
+  }
+
   return loading ? (
     <Loader />
   ) : (
@@ -129,7 +143,34 @@ const Tickets = () => {
                     An overview of all Tickets
                   </p>
                 </div>
-                <div className="container-right">{/* Split Button */}</div>
+                <div
+                  style={{
+                    display: "flex",
+                    columnGap: ".5rem",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                  className="container-right"
+                >
+                  {/* Buttons */}
+                  <ModalWithAlerts
+                    variant="danger"
+                    buttonTitle="Delete"
+                    icon="mdi mdi-trash-can-outline"
+                  />
+
+                  <div>
+                    <SplitButtonDropdown
+                      variants={["primary"]}
+                      title="Edit selected"
+                      dropdownItems={dropDownItems}
+                      archive={{
+                        onclick: handleArchive,
+                        title: "Archive Selected",
+                      }}
+                    />
+                  </div>
+                </div>
               </div>
 
               {/* Divider */}

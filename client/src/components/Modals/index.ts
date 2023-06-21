@@ -1,0 +1,1 @@
+export { default as ModalWithAlerts } from './ModalWithAlerts';

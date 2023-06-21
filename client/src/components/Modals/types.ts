@@ -1,0 +1,1 @@
+export type ModalWithAlertsVariant = | 'success' | 'info' | 'warning' | 'danger';

@@ -7,4 +7,7 @@ export enum TicketActionTypes {
   UPDATE_TICKET = "@@tickets/api/update_ticket",
   DELETE_TICKET = "@@tickets/api/delete_ticket",
   REGISTER_TICKET = "@@tickets/api/register_ticket",
+  SET_SELECTED_TICKETS = '@@tickets/set_selected_tickets',
+  CLEAR_SELECTED_TICKETS = '@@tickets/clear_selected_tickets',
+  SELECTED_TICKETS = '@@tickets/selected_tickets',
 }

@@ -9,6 +9,13 @@ import {
     useExpanded,
 } from 'react-table';
 import classNames from 'classnames';
+import { useRedux } from '../hooks';
+
+// Actions
+import { setSelectedTickets } from '../redux/actions';
+
+// Types
+import { TicketActionTypes } from '../redux/ticket/constant';
 
 // components
 import Pagination from './Pagination';
@@ -188,7 +195,20 @@ const Table = (props: TableProps) => {
                 ]);
         }
     );
+    
+    const { dispatch } = useRedux();
 
+    useEffect(() => { 
+        if (dataTable.selectedFlatRows.length > 0) {
+            dispatch(
+                setSelectedTickets(TicketActionTypes.SET_SELECTED_TICKETS, dataTable.selectedFlatRows));
+        }else {
+            dispatch(
+                setSelectedTickets(TicketActionTypes.CLEAR_SELECTED_TICKETS, dataTable.selectedFlatRows));
+        }
+    }, [dataTable.selectedFlatRows.length]);
+    
+    
     let rows = pagination ? dataTable.page : dataTable.rows;
 
     return (

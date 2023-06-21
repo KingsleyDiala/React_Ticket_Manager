@@ -2,13 +2,16 @@ import { TicketActionTypes } from "./constant";
 
 export type TicketActionType = {
   type:
-    | TicketActionTypes.API_RESPONSE_ERROR
-    | TicketActionTypes.API_RESPONSE_SUCCESS
-    | TicketActionTypes.DELETE_TICKET
-    | TicketActionTypes.GET_TICKETS
-    | TicketActionTypes.GET_TICKET
-    | TicketActionTypes.REGISTER_TICKET
-    | TicketActionTypes.UPDATE_TICKET;
+  | TicketActionTypes.API_RESPONSE_ERROR
+  | TicketActionTypes.API_RESPONSE_SUCCESS
+  | TicketActionTypes.DELETE_TICKET
+  | TicketActionTypes.GET_TICKETS
+  | TicketActionTypes.GET_TICKET
+  | TicketActionTypes.REGISTER_TICKET
+  | TicketActionTypes.UPDATE_TICKET
+  | TicketActionTypes.SET_SELECTED_TICKETS
+  | TicketActionTypes.SELECTED_TICKETS
+  | TicketActionTypes.CLEAR_SELECTED_TICKETS;
   payload?: {} | string;
 };
 
@@ -68,3 +71,8 @@ export const deleteTicket = (id: number): TicketActionType => ({
   type: TicketActionTypes.DELETE_TICKET,
   payload: {id},
 });
+
+export const setSelectedTickets = (actionType: string, data: any[]): TicketActionType => ({
+  type: TicketActionTypes.SELECTED_TICKETS,
+  payload: { data, actionType },
+})
