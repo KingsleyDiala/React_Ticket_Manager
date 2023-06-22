@@ -16,7 +16,7 @@ const getTicket = asyncHandler(async (req, res) => {
     const record = await getRecord({
         argument: id,
         table_name: "tickets",
-        column_name: "id",
+        column_name: "ticket_id",
     });
     res.status(200).json(record);
 });
@@ -25,7 +25,9 @@ const getTicket = asyncHandler(async (req, res) => {
 // @access      Public
 const registerTicket = asyncHandler(async (req, res) => {
     const { units, drive_type, price, comment, paid, student_id, payment_method } = req.body;
-    const student = await checkRecordExists({ argument: `${student_id}`, tableName: 'students', columnName: 'id' });
+    // Checks if student with the provided id is valid
+    const student = await checkRecordExists({ argument: `${student_id}`, tableName: 'students', columnName: 'student_id' });
+    // Reject if student invalid
     if (!student) {
         res.status(402);
         throw new Error(`Cannot create ticket for student of id ${student_id}`);
@@ -33,11 +35,11 @@ const registerTicket = asyncHandler(async (req, res) => {
     // generate new id
     const ID = await generateUniqueID({
         digits: 10,
-        column_name: "id",
+        column_name: "ticket_id",
         table_name: "tickets",
     });
     const ticket = await pool.query(`INSERT INTO tickets
-    (id, units, drive_type, price, comment, paid, student_id, payment_method)
+    (ticket_id, units, drive_type, price, comment, paid, student_id, payment_method)
     VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING *`, [
         ID, units, drive_type, price, comment, paid, student_id, payment_method
     ]);
@@ -51,14 +53,14 @@ const updateTicket = asyncHandler(async (req, res) => {
     const recordExist = await checkRecordExists({
         argument: id,
         tableName: "tickets",
-        columnName: "id",
+        columnName: "ticket_id",
     });
     if (!recordExist) {
         res.status(400);
         throw new Error(`Record not found! Cannot update record with id ${id}.`);
     }
     else {
-        const updateRecord = await pool.query(`UPDATE tickets SET units = $2, drive_type = $3, price=$4, comment = $5, paid = $6, student_id = $7, payment_method = $8 WHERE id = $1 RETURNING *`, [id, units, drive_type, price, comment, paid, student_id, payment_method]);
+        const updateRecord = await pool.query(`UPDATE tickets SET units = $2, drive_type = $3, price=$4, comment = $5, paid = $6, student_id = $7, payment_method = $8 WHERE ticket_id = $1 RETURNING *`, [id, units, drive_type, price, comment, paid, student_id, payment_method]);
         if (!updateRecord) {
             res.status(402);
             throw new Error("Something went wrong while updating record.");
@@ -74,7 +76,7 @@ const deleteTicket = asyncHandler(async (req, res) => {
     const action = await deleteRecord({
         argument: `${id}`,
         table_name: "tickets",
-        column_name: "id",
+        column_name: "ticket_id",
     });
     res.status(200).json(action);
 });

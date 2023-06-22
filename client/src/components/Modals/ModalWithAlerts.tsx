@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Card, Modal } from "react-bootstrap";
+import { Button, Modal } from "react-bootstrap";
 import classNames from "classnames";
 
 // Types

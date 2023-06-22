@@ -12,7 +12,7 @@ import Table from "../../../../components/Table";
 import Loader from "../../../../components/Loader";
 import Spinner from "../../../../components/Spinner";
 import { SplitButtonDropdown, ButtonWithLabels } from "../../../../components/Buttons";
-import { ModalWithAlerts } from "../../../../components/Modals";
+import { ModalWithAlerts, OffcanvasPlacement } from "../../../../components/Modals";
 
 
 // Defining columns
@@ -159,15 +159,19 @@ const Tickets = () => {
                     icon="mdi mdi-trash-can-outline"
                   />
 
+                  <SplitButtonDropdown
+                    variants={["primary"]}
+                    title="Edit selected"
+                    dropdownItems={dropDownItems}
+                    archive={{
+                      onclick: handleArchive,
+                      title: "Archive Selected",
+                    }}
+                  />
+
                   <div>
-                    <SplitButtonDropdown
-                      variants={["primary"]}
-                      title="Edit selected"
-                      dropdownItems={dropDownItems}
-                      archive={{
-                        onclick: handleArchive,
-                        title: "Archive Selected",
-                      }}
+                    <OffcanvasPlacement
+                      options={[{ name: "New Ticket", placement: "end" }]}
                     />
                   </div>
                 </div>

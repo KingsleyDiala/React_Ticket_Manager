@@ -13,7 +13,7 @@ const getStudents = asyncHandler(async (req, res) => {
 // @access      Private
 const getStudent = asyncHandler(async (req, res) => {
     const { id } = req.body;
-    const record = await getRecord({ argument: id, table_name: 'students', column_name: 'id' });
+    const record = await getRecord({ argument: id, table_name: 'students', column_name: 'student_id' });
     res.status(200).json(record);
 });
 // @desc        Register students
@@ -33,11 +33,11 @@ const registerStudent = asyncHandler(async (req, res) => {
     // generate new id
     const userID = await generateUniqueID({
         digits: 10,
-        column_name: "id",
+        column_name: "student_id",
         table_name: "students",
     });
     const student = await pool.query(`INSERT INTO students
-    (id, first_name, last_name, email, telephone, address, city, postcode, birthday, gender)
+    (student_id, first_name, last_name, email, telephone, address, city, postcode, birthday, gender)
     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING *`, [userID, first_name, last_name, email, telephone, address, city, postcode, birthday, gender]);
     res.status(201).json(student.rows);
 });
@@ -49,14 +49,14 @@ const updateStudent = asyncHandler(async (req, res) => {
     const recordExist = await checkRecordExists({
         argument: id,
         tableName: "students",
-        columnName: "id",
+        columnName: "student_id",
     });
     if (!recordExist) {
         res.status(400);
         throw new Error(`Record not found! Cannot update record with id ${id}.`);
     }
     else {
-        const updateRecord = await pool.query(`UPDATE students SET first_name = $1, last_name = $2, gender = $3, email=$4, telephone = $5, address = $6, city = $7, postcode = $8, birthday = $9 WHERE id = $10 RETURNING *`, [first_name, last_name, gender, email, telephone, address, city, postcode, birthday, id]);
+        const updateRecord = await pool.query(`UPDATE students SET first_name = $1, last_name = $2, gender = $3, email=$4, telephone = $5, address = $6, city = $7, postcode = $8, birthday = $9 WHERE student_id = $10 RETURNING *`, [first_name, last_name, gender, email, telephone, address, city, postcode, birthday, id]);
         updateRecord
             ? res.status(200).json(updateRecord.rows)
             : res
@@ -72,7 +72,7 @@ const deleteStudent = asyncHandler(async (req, res) => {
     const action = await deleteRecord({
         argument: `${id}`,
         table_name: "students",
-        column_name: "id",
+        column_name: "student_id",
     });
     res.status(200).json(action);
 });

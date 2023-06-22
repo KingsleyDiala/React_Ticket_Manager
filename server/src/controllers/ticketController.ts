@@ -51,8 +51,10 @@ const registerTicket: RequestHandler = asyncHandler(async (req, res) => {
     units, drive_type, price, comment, paid, student_id, payment_method
   }: bodyProps = req.body;
 
+  // Checks if student with the provided id is valid
   const student = await checkRecordExists({ argument: `${student_id}`, tableName: 'students', columnName: 'student_id' });
 
+  // Reject if student invalid
   if (!student) {
     res.status(402)
     throw new Error(`Cannot create ticket for student of id ${student_id}`);
