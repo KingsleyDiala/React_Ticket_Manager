@@ -88,15 +88,15 @@ const Tickets = () => {
   const loading: boolean = appSelector((state) => state.Tickets.loading);
 
   usePageTitle({
-    title: "Students",
+    title: "Tickets",
     breadCrumbItems: [
       {
-        path: "/pages/students",
-        label: "Students",
+        path: "/apps/ticket-manager/tickets",
+        label: "Tickets",
       },
       {
-        path: "/pages/students",
-        label: "Students",
+        path: "/pages/ticket-manager/tickets",
+        label: "Tickets",
         active: true,
       },
     ],

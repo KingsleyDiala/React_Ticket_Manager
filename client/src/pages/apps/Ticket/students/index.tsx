@@ -65,11 +65,11 @@ const Students = () => {
     title: "Students",
     breadCrumbItems: [
       {
-        path: "/pages/students",
+        path: "/pages/ticket-manager/students",
         label: "Students",
       },
       {
-        path: "/pages/students",
+        path: "/pages/ticket-manager/tickets",
         label: "Students",
         active: true,
       },
