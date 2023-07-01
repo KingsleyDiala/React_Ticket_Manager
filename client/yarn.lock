@@ -5273,6 +5273,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"classnames@npm:^2.2.5":
+  version: 2.3.2
+  resolution: "classnames@npm:2.3.2"
+  checksum: 2c62199789618d95545c872787137262e741f9db13328e216b093eea91c85ef2bfb152c1f9e63027204e2559a006a92eb74147d46c800a9f96297ae1d9f96f4e
+  languageName: node
+  linkType: hard
+
 "clean-css@npm:^5.2.2":
   version: 5.2.4
   resolution: "clean-css@npm:5.2.4"
@@ -12830,6 +12837,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"react-table-6@npm:^6.11.0":
+  version: 6.11.0
+  resolution: "react-table-6@npm:6.11.0"
+  dependencies:
+    classnames: ^2.2.5
+  peerDependencies:
+    prop-types: ^15.5.0
+    react: ^16.x.x
+    react-dom: ^16.x.x
+  checksum: a8f553df11c269fdd2a890be38e589180e7ebd6c7cb8e084e8e9aed12b65ab2632e45499d3928bf8f07d7f4073cebe7c177a2efc525ff95d794aa6dda5be909e
+  languageName: node
+  linkType: hard
+
 "react-table@npm:^7.7.0":
   version: 7.7.0
   resolution: "react-table@npm:7.7.0"
@@ -14593,6 +14613,7 @@ __metadata:
     react-spinners: ^0.13.8
     react-sweetalert2: ^0.5.1
     react-table: ^7.7.0
+    react-table-6: ^6.11.0
     react-text-mask: ^5.4.3
     redux-saga: ^1.1.3
     sass: ^1.49.0

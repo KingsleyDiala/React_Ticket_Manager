@@ -26,28 +26,28 @@ const MENU_ITEMS: MenuItemTypes[] = [
 
     { key: 'apps', label: 'Apps', isTitle: true },
     {
-        key: 'apps-ticket',
-        label: 'Ticket',
+        key: 'apps-ticket-manager',
+        label: 'Ticket Manager',
         isTitle: false,
         icon: 'mdi mdi-card-account-details-outline',
         children: [
             {
                 key: 'ticket-students',
                 label: 'Students',
-                url: 'apps/ticket/students',
-                parentKey: 'apps-ticket',
+                url: 'apps/ticket-manager/students',
+                parentKey: 'apps-ticket-manager',
             },
             {
                 key: 'ticket-tickets',
                 label: 'Tickets',
-                url: 'apps/ticket/tickets',
-                parentKey: 'apps-ticket',
+                url: 'apps/ticket-manager/tickets',
+                parentKey: 'apps-ticket-manager',
             },
             {
                 key: 'ticket-invoices',
                 label: 'Invoices',
-                url: 'apps/ticket/invoices',
-                parentKey: 'apps-ticket',
+                url: 'apps/ticket-manager/invoices',
+                parentKey: 'apps-ticket-manager',
             },
         ]
     },

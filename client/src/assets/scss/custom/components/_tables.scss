@@ -77,6 +77,15 @@ table {
             }
         }
     }
+
+}
+
+// Row Hover
+.table-row {
+    transition: all .3s ease;
+    &:hover {
+        background-color: rgb(240, 240, 240);
+    }
 }
 
 
@@ -133,3 +142,47 @@ body[data-layout-color="dark"] {
     }
 }
 
+// On Dark mode
+body[data-layout-color="dark"] {
+    // Row Hover
+    .table-row {
+    transition: all .3s ease;
+    &:hover {
+        background-color: rgb(19, 19, 19, .5);
+    }
+}
+}
+
+
+
+// Ticket Table
+.ticket-edit-button {
+    padding: 5px;
+    border-radius: 50%;
+    transition: all .3s ease;
+    &:hover {
+        background-color: lightgrey;
+    }
+}
+
+.ticket-table-bg-success {
+    width: 80px;
+    height: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #10c469;
+    font-size: .8rem;
+}
+.ticket-table-bg-danger {
+    width: 80px;
+    height: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: red;
+    font-size: .8rem;
+    color: #fff;
+    border-radius: 5px;
+    font-weight: 700;
+}

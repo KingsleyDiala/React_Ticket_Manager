@@ -103,6 +103,8 @@ type TableProps = {
     theadClass?: string;
 };
 
+
+
 const Table = (props: TableProps) => {
     const isSearchable = props['isSearchable'] || false;
     const isSortable = props['isSortable'] || false;
@@ -110,6 +112,7 @@ const Table = (props: TableProps) => {
     const isSelectable = props['isSelectable'] || false;
     const isExpandable = props['isExpandable'] || false;
     const sizePerPageList = props['sizePerPageList'] || [];
+
 
     let otherProps: any = {};
 
@@ -195,6 +198,10 @@ const Table = (props: TableProps) => {
                 ]);
         }
     );
+
+    const handleRowSelection = (row: any) => {
+        return null;
+    };
     
     const { dispatch } = useRedux();
 
@@ -210,6 +217,9 @@ const Table = (props: TableProps) => {
     
     
     let rows = pagination ? dataTable.page : dataTable.rows;
+
+    
+
 
     return (
         <>
@@ -249,8 +259,12 @@ const Table = (props: TableProps) => {
                         {(rows || []).map((row: any, i: number) => {
                             dataTable.prepareRow(row);
                             return (
-                                <tr {...row.getRowProps()}>
+                                <tr
+                                    className='table-row'
+                                    key={i}
+                                    {...row.getRowProps()}>
                                     {(row.cells || []).map((cell: any) => {
+                                        
                                         return (
                                             <td
                                                 {...cell.getCellProps([

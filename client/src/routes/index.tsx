@@ -115,7 +115,7 @@ const ChartJs = React.lazy(() => import("../pages/chart/ChartJs"));
 const GoogleMaps = React.lazy(() => import("../pages/maps/GoogleMaps"));
 const VectorMaps = React.lazy(() => import("../pages/maps/VectorMaps"));
 
-// lamding
+// landing
 const Landing = React.lazy(() => import("../pages/Landing"));
 
 const loading = () => <div className=""></div>;
@@ -246,11 +246,11 @@ const AllRoutes = () => {
               element: <LoadComponent component={Profile} />,
             },
             {
-              path: "ticket/students",
+              path: "ticket-manager/students",
               element: <LoadComponent component={Students} />,
             },
             {
-              path: "ticket/tickets",
+              path: "ticket-manager/tickets",
               element: <LoadComponent component={Tickets} />,
             },
           ],

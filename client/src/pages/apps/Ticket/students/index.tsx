@@ -1,11 +1,8 @@
 import { Breadcrumb, Card, Col, Row } from "react-bootstrap";
-import { getStudents } from "../../../../redux/student/actions";
 
 // hooks
 import { usePageTitle } from "../../../../hooks";
-import { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { useRedux } from "../../../../hooks";
+import { useSelector } from "react-redux";
 
 // Components
 import Table from "../../../../components/Table";
@@ -36,6 +33,7 @@ const columns = [
     Header: "Phone Number",
     accessor: "telephone",
     sort: false,
+    clickable: false,
   },
   {
     Header: "Gender",
@@ -55,8 +53,6 @@ const columns = [
 // }[];
 
 const Students = () => {
-  const dispatch = useDispatch();
-  const { appSelector } = useRedux();
 
   const students: [] =
     useSelector((state: RootState) => state.Students.students) || [];
@@ -64,10 +60,6 @@ const Students = () => {
   const isLoading: boolean = useSelector(
     (state: RootState) => state.Students.loading
   );
-
-  useEffect(() => {
-    dispatch(getStudents());
-  }, [dispatch]);
 
   usePageTitle({
     title: "Students",

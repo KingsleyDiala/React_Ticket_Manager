@@ -1,18 +1,17 @@
 import { Breadcrumb, Card, Col, Row } from "react-bootstrap";
-import { useEffect } from "react";
 
 // hooks
 import { usePageTitle } from "../../../../hooks";
 import { useRedux } from "../../../../hooks";
-import { getTickets } from "../../../../redux/actions";
 
 
 // Components
 import Table from "../../../../components/Table";
 import Loader from "../../../../components/Loader";
 import Spinner from "../../../../components/Spinner";
-import { SplitButtonDropdown, ButtonWithLabels } from "../../../../components/Buttons";
+import { SplitButtonDropdown } from "../../../../components/Buttons";
 import { ModalWithAlerts, OffcanvasPlacement } from "../../../../components/Modals";
+import { RegisterTicket } from "../../../../components/form";
 
 
 // Defining columns
@@ -21,6 +20,7 @@ const columns = [
     Header: "ID",
     accessor: "ticket_id",
     sort: true,
+    Cell: (e: any) => <a href={`tickets/${e.value}`}>{e.value}</a>,
   },
   {
     Header: "Date Created",
@@ -43,9 +43,32 @@ const columns = [
     sort: true,
   },
   {
+    Header: "Paid",
+    accessor: "paid",
+    sort: true,
+    Cell: (e: any) => (
+      <span className={e.value === true ? 'badge ticket-table-bg-success': 'ticket-table-bg-danger'}>
+        {e.value === true ? 'Bezahlt' : 'Unbezahlt'}
+      </span>
+    ),
+  },
+  {
     Header: "Price",
     accessor: "price",
     sort: true,
+  },
+  {
+    Header: "Edit",
+    Cell: (e: any) => (
+      <span onClick={() => console.log(e.row.original)
+      }>
+        <i
+          style={{ fontSize: "1.1rem", cursor: "pointer" }}
+          className="mdi mdi-lead-pencil ticket-edit-button"
+        ></i>
+      </span>
+    ),
+    accessor: "student_id",
   },
 ];
 
@@ -55,17 +78,13 @@ const columns = [
 // }[];
 
 const Tickets = () => {
-  const { appSelector, dispatch } = useRedux();
+  const { appSelector } = useRedux();
+
 
   const tickets: [] =
     appSelector((state) => state.Tickets.tickets) || [];
 
   const loading: boolean = appSelector((state) => state.Tickets.loading);
-
-  useEffect(() => {
-    dispatch(getTickets());
-  }, [dispatch]);
-  
 
   usePageTitle({
     title: "Students",
@@ -172,7 +191,9 @@ const Tickets = () => {
                   <div>
                     <OffcanvasPlacement
                       options={[{ name: "New Ticket", placement: "end" }]}
-                    />
+                    >
+                      <RegisterTicket />
+                    </OffcanvasPlacement>
                   </div>
                 </div>
               </div>

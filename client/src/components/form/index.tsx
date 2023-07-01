@@ -3,4 +3,4 @@ import FormInput from './FormInput';
 
 
 export { VerticalForm, FormInput };
-export { default as NewTicket } from './NewTicket';
+export { default as RegisterTicket } from './RegisterTicket';

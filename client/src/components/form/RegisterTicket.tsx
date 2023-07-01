@@ -7,19 +7,15 @@ import FormInput from "./FormInput";
 // Hooks
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { useRedux } from "../../hooks";
 
 // Types
 type Option = string | Record<string, any>;
 
-const NewTicket = () => {
+const RegisterTicket = () => {
   const [validated, setValidated] = useState<boolean>(false);
   const [singleSelections, setSingleSelections] = useState<Option[]>([]);
 
-  const options: Array<Option> = [
-    { id: 1, value: "chocolate", label: "Chocolate" },
-    { id: 2, value: "strawberry", label: "Strawberry" },
-    { id: 3, value: "vanilla", label: "Vanilla" },
-  ];
 
   const onChangeSingleSelection = (selected: Option[]) => {
     setSingleSelections(selected);
@@ -52,6 +48,17 @@ const NewTicket = () => {
     control,
     formState: { errors },
   } = methods;
+
+  const { appSelector } = useRedux();
+  
+  // array of students
+  const students: [] = appSelector(state => state.Students.students) || [];
+
+  const options: Array<Option> = students.map((student: any, key) => {
+    return { id: key, value: student.student_id, label: student.first_name + ' ' + student.last_name }
+  });
+
+  
 
   return (
     <Card>
@@ -203,4 +210,4 @@ const NewTicket = () => {
   );
 };
 
-export default NewTicket;
+export default RegisterTicket;

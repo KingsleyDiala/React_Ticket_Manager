@@ -20,6 +20,10 @@ import { getTickets } from "../actions";
 // constants
 import { AuthActionTypes } from "./constants";
 
+// Hooks
+import { useRedux } from "../../hooks";
+
+
 type UserData = {
   payload: {
     username: string;
@@ -40,6 +44,7 @@ function* login({
   payload: { email, password },
   type,
 }: UserData): SagaIterator {
+
   try {
     const response = yield call(loginApi, { email, password });
     const user = response.data;
