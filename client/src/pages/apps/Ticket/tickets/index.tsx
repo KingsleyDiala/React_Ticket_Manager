@@ -10,8 +10,9 @@ import Table from "../../../../components/Table";
 import Loader from "../../../../components/Loader";
 import Spinner from "../../../../components/Spinner";
 import { SplitButtonDropdown } from "../../../../components/Buttons";
-import { ModalWithAlerts, OffcanvasPlacement } from "../../../../components/Modals";
+import { ModalWithAlerts, OffcanvasPlacement, PatchTicket } from "../../../../components/Modals";
 import { RegisterTicket } from "../../../../components/form";
+
 
 
 // Defining columns
@@ -47,8 +48,14 @@ const columns = [
     accessor: "paid",
     sort: true,
     Cell: (e: any) => (
-      <span className={e.value === true ? 'badge ticket-table-bg-success': 'ticket-table-bg-danger'}>
-        {e.value === true ? 'Bezahlt' : 'Unbezahlt'}
+      <span
+        className={
+          e.value === true
+            ? "badge ticket-table-bg-success"
+            : "ticket-table-bg-danger"
+        }
+      >
+        {e.value === true ? "Bezahlt" : "Unbezahlt"}
       </span>
     ),
   },
@@ -60,13 +67,7 @@ const columns = [
   {
     Header: "Edit",
     Cell: (e: any) => (
-      <span onClick={() => console.log(e.row.original)
-      }>
-        <i
-          style={{ fontSize: "1.1rem", cursor: "pointer" }}
-          className="mdi mdi-lead-pencil ticket-edit-button"
-        ></i>
-      </span>
+      <PatchTicket name="Edit Ticket" placement="end" ticket={e.row.original} />
     ),
     accessor: "student_id",
   },

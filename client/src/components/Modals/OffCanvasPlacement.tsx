@@ -35,7 +35,7 @@ const PlacementButton = ({ name, placement, children }: PlacementOptionsExtend) 
       </Button>
       <Offcanvas show={show} onHide={toggle} placement={placement}>
         <Offcanvas.Header closeButton>
-          <Offcanvas.Title>Add New Ticket</Offcanvas.Title>
+          <Offcanvas.Title>{name}</Offcanvas.Title>
         </Offcanvas.Header>
         <Offcanvas.Body>
           {children}
