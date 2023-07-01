@@ -1,3 +1,5 @@
+// Hooks
+import { useRedux } from "../../hooks";
 import { useState } from "react";
 import { Button, Modal } from "react-bootstrap";
 import classNames from "classnames";
@@ -14,7 +16,12 @@ interface ModalWithAlertsProps {
   icon: string
 }
 
-const ModalWithAlerts = ({ variant, buttonTitle, icon}: ModalWithAlertsProps) => {
+const ModalWithAlerts = ({ variant, buttonTitle, icon }: ModalWithAlertsProps) => {
+
+  const { appSelector } = useRedux();
+  const selectedTickets: [] = appSelector(state => state.Tickets.selectedTickets);
+
+
   const [fillModal, setFillModal] = useState<boolean>(false);
   const [modal, setModal] = useState<boolean>(false);
 
@@ -45,7 +52,8 @@ const ModalWithAlerts = ({ variant, buttonTitle, icon}: ModalWithAlertsProps) =>
     <>
 
         <div className="button-list" >
-          <ButtonWithLabels
+        <ButtonWithLabels
+            disabled={selectedTickets.length > 0 ? false : true}
             classes="me-1"
             onclick={() => openModalWithClass(variant)}
             buttonWithLabels={[

@@ -1,6 +1,4 @@
 import { Button } from "react-bootstrap";
-// Hooks
-import { useRedux } from "../../hooks";
 
 // types
 import { ButtonsWithLabel } from "./types";
@@ -9,11 +7,11 @@ type ButtonWithLabelsProps = {
   buttonWithLabels: ButtonsWithLabel[];
   onclick: any | Function;
   classes?: string;
+  disabled?: boolean;
 };
 
-const ButtonWithLabels = ({ buttonWithLabels, onclick, classes }: ButtonWithLabelsProps) => {
-  const { appSelector } = useRedux();
-  const selectedTickets: [] = appSelector(state => state.Tickets.selectedTickets);
+const ButtonWithLabels = ({ buttonWithLabels, onclick, classes, disabled }: ButtonWithLabelsProps) => {
+
 
   return (
     <>
@@ -22,9 +20,9 @@ const ButtonWithLabels = ({ buttonWithLabels, onclick, classes }: ButtonWithLabe
           return (
             <Button
               onClick={onclick}
-              disabled={selectedTickets.length > 0 ? false : true}
+              disabled={disabled}
               variant={
-                selectedTickets.length > 0
+                disabled === false
                   ? item.variant
                   : "soft-" + item.variant
               }

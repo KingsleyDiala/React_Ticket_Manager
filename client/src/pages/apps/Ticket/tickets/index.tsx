@@ -172,22 +172,22 @@ const Tickets = () => {
                   className="container-right"
                 >
                   {/* Buttons */}
-                  <ModalWithAlerts
+                    <ModalWithAlerts
                     variant="danger"
                     buttonTitle="Delete"
                     icon="mdi mdi-trash-can-outline"
                   />
-
+                  {/* Multi Action Button */}
                   <SplitButtonDropdown
                     variants={["primary"]}
-                    title="Edit selected"
+                    title="Select Action"
                     dropdownItems={dropDownItems}
                     archive={{
                       onclick: handleArchive,
                       title: "Archive Selected",
                     }}
                   />
-
+                  {/* Register Ticket Button */}
                   <RegisterTicket />
                 </div>
               </div>

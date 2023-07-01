@@ -8,6 +8,9 @@ import { useSelector } from "react-redux";
 import Table from "../../../../components/Table";
 import Loader from "../../../../components/Loader";
 import Spinner from "../../../../components/Spinner";
+import { DeleteStudent } from "../../../../components/Buttons/Delete";
+import { SplitButtonDropdown } from "../../../../components/Buttons";
+import { RegisterStudent } from "../../../../components/Modals";
 
 // State Type
 import { RootState } from "../../../../redux/store";
@@ -106,6 +109,17 @@ const Students = () => {
     },
   ];
 
+  const dropDownItems = [
+    { action: "Save", url: "#" },
+    { action: "Edit", url: "#" },
+    { action: "Delete Selected", url: "#" },
+  ];
+
+  // Handle Archive
+  const handleArchive = () => {
+    return null;
+  }
+
   return isLoading ? (
     <Loader />
   ) : (
@@ -127,7 +141,37 @@ const Students = () => {
                     An overview of all students
                   </p>
                 </div>
-                <div className="container-right">{/* Split Button */}</div>
+                <div
+                  style={{
+                    display: "flex",
+                    columnGap: ".5rem",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                  className="container-right"
+                >
+                  {/* Buttons */}
+                  {/* DELETE BUTTON */}
+                  <DeleteStudent
+                    variant="danger"
+                    buttonTitle="Delete"
+                    icon="mdi mdi-trash-can-outline"
+                  />
+
+                  {/* Multi Action Button */}
+                  <SplitButtonDropdown
+                    variants={["primary"]}
+                    title="Select Action"
+                    dropdownItems={dropDownItems}
+                    archive={{
+                      onclick: handleArchive,
+                      title: "Archive Selected",
+                    }}
+                    />
+                    
+                    {/* Register Student Form from component modal */}
+                    <RegisterStudent />
+                </div>
               </div>
 
               {/* Divider */}

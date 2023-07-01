@@ -87,13 +87,14 @@ const AdmintoDatepicker = (props: AdmintoDatepickerProps) => {
                 showTimeSelect={props.showTimeSelect}
                 timeFormat={props.timeFormat || 'hh:mm a'}
                 timeCaption={props.timeCaption}
-                dateFormat={props.dateFormat || 'MM/dd/yyyy'}
+                dateFormat={props.dateFormat || 'DD/MM/YYYY'}
                 minDate={props.minDate}
                 maxDate={props.maxDate}
                 monthsShown={props.monthsShown}
                 showTimeSelectOnly={props.showTimeSelectOnly}
                 inline={props.inline}
                 autoComplete="off"
+                showFullMonthYearPicker
             />
         </>
     );
