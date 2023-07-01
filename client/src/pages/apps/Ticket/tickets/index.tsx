@@ -10,8 +10,7 @@ import Table from "../../../../components/Table";
 import Loader from "../../../../components/Loader";
 import Spinner from "../../../../components/Spinner";
 import { SplitButtonDropdown } from "../../../../components/Buttons";
-import { ModalWithAlerts, OffcanvasPlacement, PatchTicket } from "../../../../components/Modals";
-import { RegisterTicket } from "../../../../components/form";
+import { ModalWithAlerts, OffcanvasPlacement, PatchTicket, RegisterTicket } from "../../../../components/Modals";
 
 
 
@@ -189,13 +188,7 @@ const Tickets = () => {
                     }}
                   />
 
-                  <div>
-                    <OffcanvasPlacement
-                      options={[{ name: "New Ticket", placement: "end" }]}
-                    >
-                      <RegisterTicket />
-                    </OffcanvasPlacement>
-                  </div>
+                  <RegisterTicket />
                 </div>
               </div>
 
