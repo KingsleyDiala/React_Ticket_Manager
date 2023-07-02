@@ -1,8 +1,9 @@
-import { Breadcrumb, Card, Col, Row } from "react-bootstrap";
+import { Breadcrumb, Card, Col, Row, Tooltip, OverlayTrigger } from "react-bootstrap";
 
 // hooks
 import { usePageTitle } from "../../../../hooks";
 import { useSelector } from "react-redux";
+import {useRedux} from "../../../../hooks";
 
 // Components
 import Table from "../../../../components/Table";
@@ -10,7 +11,7 @@ import Loader from "../../../../components/Loader";
 import Spinner from "../../../../components/Spinner";
 import { DeleteStudent } from "../../../../components/Buttons/Delete";
 import { SplitButtonDropdown } from "../../../../components/Buttons";
-import { RegisterStudent } from "../../../../components/Modals";
+import { RegisterStudent, PatchStudent } from "../../../../components/Modals";
 
 // State Type
 import { RootState } from "../../../../redux/store";
@@ -21,6 +22,15 @@ const columns = [
     Header: "ID",
     accessor: "student_id",
     sort: true,
+    Cell: (e: any) => (
+      <OverlayTrigger
+        key={"bottom"}
+        placement="bottom"
+        overlay={<Tooltip id={`tooltip-bottom`}>View profile</Tooltip>}
+      >
+        <a href={`students/${e.value}`}>{e.value}</a>
+      </OverlayTrigger>
+    ),
   },
   {
     Header: "First Name",
@@ -48,6 +58,13 @@ const columns = [
     accessor: "email",
     sort: false,
   },
+  {
+    Header: "Edit",
+    Cell: (e: any) => (
+      <PatchStudent name="Edit Ticket" placement="end" student={e.row.original} />
+    ),
+    accessor: "date_created",
+  },
 ];
 
 // type actionProps = {
@@ -56,9 +73,9 @@ const columns = [
 // }[];
 
 const Students = () => {
-
-  const students: [] =
-    useSelector((state: RootState) => state.Students.students) || [];
+  const { appSelector } = useRedux();
+  const students: [] = appSelector(state => state.Students.students);
+  const selectedRows: [] = appSelector(state => state.Tickets.selectedTickets);
 
   const isLoading: boolean = useSelector(
     (state: RootState) => state.Students.loading
@@ -111,8 +128,8 @@ const Students = () => {
 
   const dropDownItems = [
     { action: "Save", url: "#" },
-    { action: "Edit", url: "#" },
-    { action: "Delete Selected", url: "#" },
+    { action: "Edit", url: "#", disabled: selectedRows.length  > 0 && selectedRows.length < 2 ? false : true},
+    { action: "Delete Selected", url: "#", disabled: selectedRows.length > 0 ? false : true },
   ];
 
   // Handle Archive

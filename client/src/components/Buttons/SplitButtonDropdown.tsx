@@ -1,5 +1,8 @@
 import { Button, ButtonGroup, Dropdown } from "react-bootstrap";
 
+// Hooks
+import { useRedux } from "../../hooks";
+
 // types
 import { Variant, actionsType } from "./types";
 
@@ -16,6 +19,9 @@ interface SpiltButtonDropdownProps {
 type DropdownVariant = Variant;
 
 const SplitButtonDropdown = ({ variants, dropdownItems, title, archive }: SpiltButtonDropdownProps) => {
+  const { appSelector } = useRedux();
+
+  const selectedRows: [] = appSelector(state => state.Tickets.selectedTickets)
   const splitButtonDropdown: DropdownVariant[] = [...variants];
 
   return (
@@ -35,14 +41,17 @@ const SplitButtonDropdown = ({ variants, dropdownItems, title, archive }: SpiltB
 
             <Dropdown.Menu>
               {dropdownItems?.map((item, index) => (
-                <Dropdown.Item href={item.url} key={index}>
+                <Dropdown.Item disabled={item.disabled} href={item.url} key={index}>
                   {item.action}
                 </Dropdown.Item>
               ))}
               {archive ? (
                 <>
                   <Dropdown.Divider />
-                  <Dropdown.Item onClick={archive?.onclick}>
+                  <Dropdown.Item
+                    disabled={selectedRows.length > 0 ? false : true}
+                    onClick={archive?.onclick}
+                  >
                     {archive?.title}
                   </Dropdown.Item>
                 </>

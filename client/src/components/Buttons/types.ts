@@ -17,5 +17,6 @@ export type ButtonsWithLabel = {
 
 export interface actionsType {
     action: string;
-    url: string;
+  url: string;
+  disabled?: boolean;
   };

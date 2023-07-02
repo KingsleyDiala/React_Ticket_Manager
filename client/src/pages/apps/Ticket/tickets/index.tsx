@@ -1,4 +1,4 @@
-import { Breadcrumb, Card, Col, Row } from "react-bootstrap";
+import { Breadcrumb, Card, Col, Row, OverlayTrigger, Tooltip } from "react-bootstrap";
 
 // hooks
 import { usePageTitle } from "../../../../hooks";
@@ -10,7 +10,7 @@ import Table from "../../../../components/Table";
 import Loader from "../../../../components/Loader";
 import Spinner from "../../../../components/Spinner";
 import { SplitButtonDropdown } from "../../../../components/Buttons";
-import { ModalWithAlerts, OffcanvasPlacement, PatchTicket, RegisterTicket } from "../../../../components/Modals";
+import { ModalWithAlerts, PatchTicket, RegisterTicket } from "../../../../components/Modals";
 
 
 
@@ -20,7 +20,15 @@ const columns = [
     Header: "ID",
     accessor: "ticket_id",
     sort: true,
-    Cell: (e: any) => <a href={`tickets/${e.value}`}>{e.value}</a>,
+    Cell: (e: any) => (
+      <OverlayTrigger
+        key={"bottom"}
+        placement="bottom"
+        overlay={<Tooltip id={`tooltip-bottom`}>View Ticket</Tooltip>}
+      >
+        <a href={`students/${e.value}`}>{e.value}</a>
+      </OverlayTrigger>
+    ),
   },
   {
     Header: "Date Created",
@@ -85,6 +93,7 @@ const Tickets = () => {
     appSelector((state) => state.Tickets.tickets) || [];
 
   const loading: boolean = appSelector((state) => state.Tickets.loading);
+  const selectedRows: [] = appSelector((state) => state.Tickets.selectedTickets);
 
   usePageTitle({
     title: "Tickets",
@@ -132,10 +141,18 @@ const Tickets = () => {
   ];
 
   const dropDownItems = [
-    {action: 'Save', url: '#'},
-    {action: 'Edit', url: '#'},
-    {action: 'Delete Selected', url: '#'},
-  ]
+    { action: "Save", url: "#" },
+    {
+      action: "Edit",
+      url: "#",
+      disabled: selectedRows.length > 0 && selectedRows.length < 2 ? false : true,
+    },
+    {
+      action: "Delete Selected",
+      url: "#",
+      disabled: selectedRows.length > 0 ? false : true,
+    },
+  ];
 
   const handleArchive = () => {
     return null;
