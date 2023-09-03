@@ -43,11 +43,7 @@ const RegisterTicket = () => {
       color: "#35b8e0",
     },
   });
-  const {
-    register,
-    control,
-    formState: { errors },
-  } = methods;
+  const {register, control, formState: { errors },} = methods;
 
   const { appSelector } = useRedux();
   

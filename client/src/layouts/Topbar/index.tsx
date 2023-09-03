@@ -11,6 +11,9 @@ import { LayoutTypes } from '../../constants';
 // hooks
 import { useRedux } from '../../hooks';
 
+// Helper
+import { APICore } from '../../helpers/api/apiCore';
+
 // components
 import SearchDropdown from '../../components/topbar/SearchDropdown';
 import ThemeSetting from '../../components/topbar/ThemeSetting';
@@ -33,6 +36,11 @@ type TopbarProps = {
 };
 
 const Topbar = ({ openLeftMenuCallBack, containerClass }: TopbarProps) => {
+    // instantiate ApiCore
+    const api = new APICore();
+    // Get logged in user
+    const user = api.getLoggedInUser();
+    
     const { dispatch, appSelector } = useRedux();
     const [isopen, setIsopen] = useState<boolean>(false);
 
@@ -72,7 +80,7 @@ const Topbar = ({ openLeftMenuCallBack, containerClass }: TopbarProps) => {
                     </li>
                     <li className="dropdown notification-list topbar-dropdown">
                         {/* User */}
-                        <ProfileDropdown userImage={avatar1} username={'Nowak'} menuItems={profileMenus} />
+                        <ProfileDropdown userImage={avatar1} username={user.first_name} menuItems={profileMenus} />
                     </li>
                     <li className="dropdown notification-list">
                         <ThemeSetting handleRightSideBar={handleRightSideBar} />

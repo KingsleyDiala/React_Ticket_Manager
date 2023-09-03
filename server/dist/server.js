@@ -4,6 +4,7 @@ import * as dotenv from 'dotenv';
 import userRoutes from './routes/userRoutes.js';
 import studentRoutes from './routes/studentRoutes.js';
 import ticketRoutes from './routes/ticketRoutes.js';
+import appThemeRoutes from './routes/appTheme.js';
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 import cookieParser from 'cookie-parser';
 // Initialize module
@@ -13,11 +14,12 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 const port = process.env.PORT || 8000;
-app.use('/api/tickets', ticketRoutes);
-app.use('/api/users', userRoutes);
-app.use('/api/students', studentRoutes);
+app.use('/api/v1/tickets', ticketRoutes);
+app.use('/api/v1/users', userRoutes);
+app.use('/api/v1/students', studentRoutes);
+app.use('/api/v1/app-theme', appThemeRoutes);
 app.get('/', (req, res) => {
-    res.status(200).json({ message: 'Hello and welcome to the all new ticket dashboard' });
+    res.status(200).json({ message: 'Hello and welcome to the all new ticket-manager API' });
 });
 app.use(notFound);
 app.use(errorHandler);

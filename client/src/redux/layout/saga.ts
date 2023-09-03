@@ -3,6 +3,15 @@ import { all, call, fork, takeEvery } from 'redux-saga/effects';
 // constants
 import { LayoutActionTypes } from './constants';
 
+// types
+import { themeTypes } from './actions';
+
+// Api helper functions
+import { getAppTheme } from '../../helpers/api/theme';
+import { APICore } from '../../helpers/api/apiCore';
+
+const api = new APICore();
+
 /**
  * Toggle the class on body
  * @param {*} cssClass
@@ -30,6 +39,17 @@ function manageBodyClass(cssClass: string, action = 'toggle') {
  * ----------------------------------------------------------------------------------------------------------------------------
  */
 
+function* getUserTheme() {
+    try {
+        const { id } = yield call(api.getLoggedInUser);
+        // const { data }: themeTypes = yield call(getAppTheme, id);
+        // console.log(data);
+        
+    } catch (error) {
+        console.log(error);
+    }
+}
+
 /**
  * Show the rightsidebar
  */
@@ -48,6 +68,12 @@ function* hideRightSidebar() {
     } catch (error) {}
 }
 
+// Watcher functions
+
+export function* watchGetUserTheme(): any {
+    yield takeEvery(LayoutActionTypes.GET_APP_THEME, getUserTheme);
+}
+
 export function* watchShowRightSidebar(): any {
     yield takeEvery(LayoutActionTypes.SHOW_RIGHT_SIDEBAR, showRightSidebar);
 }
@@ -57,7 +83,7 @@ export function* watchHideRightSidebar(): any {
 }
 
 function* LayoutSaga(): any {
-    yield all([fork(watchShowRightSidebar), fork(watchHideRightSidebar)]);
+    yield all([fork(watchShowRightSidebar), fork(watchHideRightSidebar), fork(getUserTheme)]);
 }
 
 export default LayoutSaga;

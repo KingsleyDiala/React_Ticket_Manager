@@ -59,3 +59,37 @@ CREATE TABLE invoices (
   ticket_id BIGINT REFERENCES tickets(id),
   student_id BIGINT REFERENCES students(id)
 );
+
+-- APP THEME TABLE
+create table dashboard_theme (
+  dashboard_theme_id serial primary key,
+  user_id bigint references users(id),
+  layout_type char(15) default 'vertical',
+  layout_color char(10) default 'light',
+  layout_width char(10) default 'fluid',
+  menu_position char(15) default 'fixed',
+  sidebar_type char(15) default 'default',
+  sidebar_theme char(15) default 'gradient',
+  topbar_theme char(10) default 'light'
+);
+
+-- TRIGGER FUNCTION TO trim_column_value TRIM VALUE (REMOVE WHITESPACE)
+CREATE OR REPLACE FUNCTION trim_column_value()
+  RETURNS TRIGGER AS $$
+BEGIN
+  NEW.layout_type = TRIM(NEW.layout_type);
+  NEW.layout_color = TRIM(NEW.layout_color);
+  NEW.layout_width = TRIM(NEW.layout_width);
+  NEW.menu_position = TRIM(NEW.menu_position);
+  NEW.sidebar_type = TRIM(NEW.sidebar_type);
+  NEW.sidebar_theme = TRIM(NEW.sidebar_theme);
+  NEW.topbar_theme = TRIM(NEW.topbar_theme);
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- TRIGGER TO TRIM COLUMNS ON INSERT AND UPDATE TO dashboard_theme TABLE
+CREATE TRIGGER trim_columns_trigger
+  BEFORE INSERT OR UPDATE ON dashboard_theme
+  FOR EACH ROW
+  EXECUTE FUNCTION trim_column_value();

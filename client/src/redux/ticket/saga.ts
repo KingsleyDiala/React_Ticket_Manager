@@ -4,7 +4,6 @@ import { SagaIterator } from "redux-saga";
 
 // Actions
 import { ticketsApiResponseSuccess, ticketsApiResponseError } from "./actions";
-import { notLoading, loading } from "../actions";
 // api helper function
 import { getAllRecords } from "../../helpers/api/tickets";
 import { TicketActionTypes } from "./constant";
